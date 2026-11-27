@@ -1677,9 +1677,51 @@
       orderModal.classList.add("open");
     });
 
+    async function cargarExcelAutomaticoDesdeRepo() {
+      // Si se abre con doble clic (file://), fetch puede fallar por política de navegador
+      if (window.location.protocol === "file:") return;
+
+      const candidatos = [
+        "./Maestro de Productos.xlsx",
+        "./Maestro de productos.xlsx",
+        "./Maestro de Productos.xls",
+        "./Maestro de productos.xls"
+      ];
+
+      for (const ruta of candidatos) {
+        try {
+          const resp = await fetch(`${ruta}?v=${Date.now()}`, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const buf = await resp.arrayBuffer();
+          const workbook = XLSX.read(new Uint8Array(buf), { type: "array" });
+          const primeraHoja = workbook.SheetNames[0];
+          const sheet = workbook.Sheets[primeraHoja];
+          const filas = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+          const cargados = parsearFilasExcel(filas);
+
+          if (cargados.length > 0) {
+            productos = cargados;
+            carrito = carrito.filter((item) => {
+              const actual = productos.find((p) => p.id === item.id);
+              return actual && !esAgotado(actual.disponibilidad);
+            });
+            const nombreMostrado = decodeURIComponent(ruta.replace(/^\.\//, ""));
+            document.getElementById("excelStatusText").innerHTML =
+              `Catálogo sincronizado automáticamente desde <strong>${nombreMostrado}</strong> (${productos.length} productos).`;
+            renderProductos();
+            actualizarCarrito();
+            return;
+          }
+        } catch (err) {
+          // Intenta con la siguiente variante de nombre si no existe
+        }
+      }
+    }
+
     // Inicializar
     renderProductos();
     actualizarCarrito();
+    cargarExcelAutomaticoDesdeRepo();
   </script>
 </body>
 </html>
