@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <!-- Tipografía Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Librería SheetJS para leer archivos Excel (.xlsx / .xls / .csv) directamente en el navegador -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --primary: #C88A2B;
@@ -21,6 +23,8 @@
       --text-muted: #6B7280;
       --border: #E5E7EB;
       --success: #16A34A;
+      --danger: #DC2626;
+      --danger-light: #FEE2E2;
       --whatsapp: #25D366;
       --whatsapp-hover: #1EBE5D;
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -196,6 +200,79 @@
       padding: 28px 20px 60px;
     }
 
+    /* EXCEL SOURCE BANNER */
+    .excel-bar {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .excel-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .excel-status i {
+      color: var(--success);
+      font-size: 1.2rem;
+    }
+
+    .excel-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .excel-upload-btn {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.2s;
+    }
+
+    .excel-upload-btn:hover {
+      background-color: #2A2A2A;
+    }
+
+    .excel-reset-btn {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .excel-reset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
     /* CATEGORIES */
     .categories-wrapper {
       margin-bottom: 28px;
@@ -252,7 +329,7 @@
     /* PRODUCT GRID */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 22px;
     }
 
@@ -267,6 +344,11 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
+    .product-card.is-agotado {
+      opacity: 0.88;
+      border-color: #FECACA;
+    }
+
     .product-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
@@ -274,7 +356,7 @@
 
     .product-img-wrap {
       position: relative;
-      height: 200px;
+      height: 190px;
       background-color: #F3F4F6;
       overflow: hidden;
     }
@@ -297,6 +379,26 @@
       border-radius: 999px;
     }
 
+    .status-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill.disponible {
+      background-color: #DCFCE7;
+      color: #15803D;
+    }
+
+    .status-pill.agotado {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+
     .product-body {
       padding: 18px;
       display: flex;
@@ -304,18 +406,33 @@
       flex: 1;
     }
 
-    .product-weight {
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .product-brand {
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     .product-title {
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 12px;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
       flex: 1;
     }
 
@@ -330,7 +447,7 @@
     }
 
     .product-price {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--dark);
     }
@@ -352,6 +469,21 @@
 
     .add-btn:hover {
       background-color: var(--primary-hover);
+    }
+
+    .agotado-btn {
+      background-color: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: not-allowed;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
     }
 
     .empty-state {
@@ -818,6 +950,23 @@
 
   <!-- CONTENIDO PRINCIPAL -->
   <main>
+    <!-- BARRA REPOSITORIO EXCEL -->
+    <section class="excel-bar" aria-label="Repositorio Excel Maestro de Productos">
+      <div class="excel-status">
+        <i class="fa-solid fa-file-excel"></i>
+        <span id="excelStatusText">Catálogo sincronizado desde <strong>Maestro de Productos.xlsx</strong> (7 productos).</span>
+      </div>
+      <div class="excel-actions">
+        <label class="excel-upload-btn" for="excelFileInput">
+          <i class="fa-solid fa-upload"></i> Cargar "Maestro de Productos" (.xlsx)
+        </label>
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display: none;" />
+        <button type="button" class="excel-reset-btn" id="resetExcelBtn" title="Restaurar datos del archivo adjunto">
+          <i class="fa-solid fa-rotate-left"></i> Restaurar base
+        </button>
+      </div>
+    </section>
+
     <div class="categories-wrapper">
       <div class="categories-title">Explora por categoría</div>
       <div class="categories" id="categoryButtons">
@@ -965,14 +1114,14 @@
 
   <script>
     // =========================================================
-    // 1. CONFIGURACIÓN DE TU TIENDA (EDITA AQUÍ TUS DATOS REALES)
+    // 1. CONFIGURACIÓN DE TU TIENDA
     // =========================================================
     const CONFIG_TIENDA = {
       nombreTienda: "Mascotas Nales'h",
       telefonoWhatsApp: "56964250249",
       direccionLocal: "Avenida La Estrella 765, Pudahuel",
       costoEnvio: 3000,
-      // Pega aquí tu link de pago abierto (Mercado Pago, Flow, Webpay, SumUp, etc.)
+      archivoMaestroNombre: "Maestro de Productos",
       enlacePagoUniversal: "https://link.mercadopago.cl/tu-enlace-aqui",
       datosBancarios: {
         banco: "Banco Estado",
@@ -984,103 +1133,134 @@
       }
     };
 
+    // Imágenes de respaldo por categoría
+    const IMAGENES_CATEGORIA = {
+      "Perros": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500&q=80",
+      "Gatos": "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=500&q=80",
+      "Aves": "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500&q=80",
+      "Roedores": "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=500&q=80",
+      "Higiene y Limpieza": "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=500&q=80",
+      "Accesorios": "https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=500&q=80"
+    };
+
     // =========================================================
-    // 2. CATÁLOGO DE PRODUCTOS (EDITA O AGREGA TUS PRODUCTOS AQUÍ)
-    // Categorías válidas:
-    // "Perros" | "Gatos" | "Aves" | "Roedores" | "Higiene y Limpieza" | "Accesorios"
+    // 2. DATOS INICIALES CARGADOS DESDE "Maestro de productos.xlsx"
     // =========================================================
-    const PRODUCTOS = [
+    const PRODUCTOS_MAESTRO_INICIAL = [
       {
         id: 1,
-        nombre: "Alimento Perro Adulto Raza Mediana y Grande",
         categoria: "Perros",
-        formato: "Saco 15 kg",
-        precio: 28990,
-        imagen: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500&q=80"
+        nombre: "Comida perro",
+        marca: "Valentino",
+        formato: "1Kg",
+        descripcion: "comida perro con necesidades especiales",
+        precio: 9990,
+        disponibilidad: "Disponible",
+        imagen: IMAGENES_CATEGORIA["Perros"]
       },
       {
         id: 2,
-        nombre: "Alimento Cachorro Nutrición Completa",
-        categoria: "Perros",
-        formato: "Saco 8 kg",
-        precio: 19990,
-        imagen: "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=500&q=80"
+        categoria: "Gatos",
+        nombre: "Comida gato",
+        marca: "Mishi",
+        formato: "1kg",
+        descripcion: "comida para gatos pequeños",
+        precio: 12990,
+        disponibilidad: "Disponible",
+        imagen: IMAGENES_CATEGORIA["Gatos"]
       },
       {
         id: 3,
-        nombre: "Alimento Gato Adulto Salmón y Pollo",
         categoria: "Gatos",
-        formato: "Saco 7.5 kg",
-        precio: 22490,
-        imagen: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=500&q=80"
-      },
-      {
-        id: 4,
-        nombre: "Alimento Gato Esterilizado Control Peso",
-        categoria: "Gatos",
-        formato: "Bolsa 3 kg",
-        precio: 12990,
+        nombre: "Comida humeda gatito",
+        marca: "mango",
+        formato: "500gr",
+        descripcion: "Comida para el nano",
+        precio: 15990,
+        disponibilidad: "Agotado",
         imagen: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&q=80"
       },
       {
-        id: 5,
-        nombre: "Mezcla de Semillas Premium Canarios y Periquitos",
+        id: 4,
         categoria: "Aves",
-        formato: "Bolsa 1 kg",
-        precio: 3490,
-        imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500&q=80"
+        nombre: "Alpiste",
+        marca: "chancho",
+        formato: "1kg",
+        descripcion: "queti",
+        precio: 1990,
+        disponibilidad: "Disponible",
+        imagen: IMAGENES_CATEGORIA["Aves"]
+      },
+      {
+        id: 5,
+        categoria: "Roedores",
+        nombre: "Cepillo de dientes",
+        marca: "quisito",
+        formato: "90gr",
+        descripcion: "en la cabeezaaa!!!!",
+        precio: 4990,
+        disponibilidad: "Disponible",
+        imagen: IMAGENES_CATEGORIA["Roedores"]
       },
       {
         id: 6,
-        nombre: "Alimento Extruido Balanceado Hámster y Cobaya",
-        categoria: "Roedores",
-        formato: "Bolsa 1 kg",
-        precio: 4990,
-        imagen: "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=500&q=80"
+        categoria: "Higiene y Limpieza",
+        nombre: "Confort",
+        marca: "caquita",
+        formato: "2 rollos",
+        descripcion: "2 rollos de 1 metro",
+        precio: 99990,
+        disponibilidad: "Disponible",
+        imagen: IMAGENES_CATEGORIA["Higiene y Limpieza"]
       },
       {
         id: 7,
-        nombre: "Arena Sanitaria Aglomerante Control Olor",
-        categoria: "Higiene y Limpieza",
-        formato: "Saco 10 kg",
-        precio: 8990,
-        imagen: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=500&q=80"
-      },
-      {
-        id: 8,
-        nombre: "Sabanas Entrenadoras Absorbentes Perros",
-        categoria: "Higiene y Limpieza",
-        formato: "Pack 30 unidades",
-        precio: 7990,
-        imagen: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500&q=80"
-      },
-      {
-        id: 9,
-        nombre: "Plato Doble Acero Inoxidable Antideslizante",
         categoria: "Accesorios",
-        formato: "Mediano",
-        precio: 6490,
-        imagen: "https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=500&q=80"
-      },
-      {
-        id: 10,
-        nombre: "Juguete Cuerda Mordedor Resistente",
-        categoria: "Accesorios",
-        formato: "Unidad",
-        precio: 4290,
-        imagen: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=500&q=80"
+        nombre: "cama para benjamin",
+        marca: "keti",
+        formato: "1 und",
+        descripcion: "cama pequeña",
+        precio: 990,
+        disponibilidad: "Disponible",
+        imagen: IMAGENES_CATEGORIA["Accesorios"]
       }
     ];
 
     // =========================================================
-    // 3. LÓGICA DE LA TIENDA (NO NECESITAS MODIFICAR ESTO)
+    // 3. ESTADO Y UTILIDADES
     // =========================================================
+    let productos = [...PRODUCTOS_MAESTRO_INICIAL];
     let carrito = [];
     let categoriaActiva = "Todos";
     let textoBusqueda = "";
 
-    const formatoCLP = (valor) => {
-      return "$" + valor.toLocaleString("es-CL");
+    const formatoCLP = (valor) => "$" + Number(valor || 0).toLocaleString("es-CL");
+
+    const normalizarTexto = (str) =>
+      String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+    const esAgotado = (disponibilidad) => {
+      const val = normalizarTexto(disponibilidad);
+      return val === "agotado" || val === "sin stock" || val === "no disponible" || val === "0";
+    };
+
+    const normalizarCategoria = (cat) => {
+      const limpo = String(cat || "").trim();
+      const mapa = {
+        "perros": "Perros",
+        "gatos": "Gatos",
+        "aves": "Aves",
+        "roedores": "Roedores",
+        "higiene y limpieza": "Higiene y Limpieza",
+        "higiene": "Higiene y Limpieza",
+        "limpieza": "Higiene y Limpieza",
+        "accesorios": "Accesorios"
+      };
+      return mapa[normalizarTexto(limpo)] || limpo || "Accesorios";
     };
 
     // Rellenar datos bancarios en el formulario
@@ -1094,14 +1274,142 @@
       <p>Correo: ${CONFIG_TIENDA.datosBancarios.correo}</p>
     `;
 
-    // Renderizar productos
+    // =========================================================
+    // 4. LECTURA DEL EXCEL "Maestro de Productos"
+    // =========================================================
+    function parsearFilasExcel(filas) {
+      if (!Array.isArray(filas) || filas.length === 0) return [];
+
+      const mapeados = [];
+      filas.forEach((fila, idx) => {
+        // Soporta claves con tildes o variaciones de mayúsculas
+        const getCampo = (claves) => {
+          for (const k of claves) {
+            if (fila[k] !== undefined && fila[k] !== null && String(fila[k]).trim() !== "") {
+              return fila[k];
+            }
+          }
+          // Búsqueda insensible a mayúsculas/tildes
+          const entradas = Object.entries(fila);
+          for (const [key, val] of entradas) {
+            const kNorm = normalizarTexto(key).replace(/[^a-z0-9]/g, "");
+            for (const c of claves) {
+              const cNorm = normalizarTexto(c).replace(/[^a-z0-9]/g, "");
+              if (kNorm === cNorm && val !== undefined && val !== null && String(val).trim() !== "") {
+                return val;
+              }
+            }
+          }
+          return "";
+        };
+
+        const nombre = String(getCampo(["Nombre Producto", "Nombre", "Producto"])).trim();
+        if (!nombre) return; // Ignora filas vacías
+
+        const categoria = normalizarCategoria(getCampo(["Categoria", "Categoría"]));
+        const marca = String(getCampo(["Marca"])).trim();
+        const formato = String(getCampo(["Formato", "Peso", "Presentacion", "Presentación"])).trim();
+        const descripcion = String(getCampo(["Descripción", "Descripcion", "Detalle"])).trim();
+        const precioRaw = String(getCampo(["Precio lista", "Precio", "Valor"])).replace(/[^0-9]/g, "");
+        const precio = parseInt(precioRaw, 10) || 0;
+        const dispRaw = String(getCampo(["Disponibilidad", "Estado", "Stock"])).trim();
+        const disponibilidad = esAgotado(dispRaw) ? "Agotado" : "Disponible";
+
+        mapeados.push({
+          id: idx + 1,
+          categoria,
+          nombre,
+          marca,
+          formato,
+          descripcion,
+          precio,
+          disponibilidad,
+          imagen: IMAGENES_CATEGORIA[categoria] || IMAGENES_CATEGORIA["Accesorios"]
+        });
+      });
+
+      return mapeados;
+    }
+
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById("toast");
+      toast.textContent = mensaje;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.getElementById("excelFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const nombreSinExt = file.name.replace(/\.[^/.]+$/, "").trim();
+      if (normalizarTexto(nombreSinExt) !== normalizarTexto(CONFIG_TIENDA.archivoMaestroNombre)) {
+        mostrarToast(`Aviso: se recomienda usar el archivo "${CONFIG_TIENDA.archivoMaestroNombre}".`);
+      }
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(data, { type: "array" });
+          const primeraHoja = workbook.SheetNames[0];
+          const sheet = workbook.Sheets[primeraHoja];
+          const filas = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+          const nuevosProductos = parsearFilasExcel(filas);
+
+          if (nuevosProductos.length === 0) {
+            alert("No se encontraron productos válidos en el archivo Excel.");
+            return;
+          }
+
+          productos = nuevosProductos;
+          // Elimina del carrito cualquier producto que ahora figure como Agotado
+          carrito = carrito.filter((item) => {
+            const actual = productos.find((p) => p.id === item.id);
+            return actual && !esAgotado(actual.disponibilidad);
+          });
+
+          document.getElementById("excelStatusText").innerHTML =
+            `Catálogo cargado desde <strong>${file.name}</strong> (${productos.length} productos).`;
+          renderProductos();
+          actualizarCarrito();
+          mostrarToast(`Cargados ${productos.length} productos desde "${nombreSinExt}".`);
+        } catch (err) {
+          console.error(err);
+          alert("Hubo un problema al leer el archivo Excel. Verifica que sea un formato válido (.xlsx, .xls o .csv).");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("resetExcelBtn").addEventListener("click", () => {
+      productos = [...PRODUCTOS_MAESTRO_INICIAL];
+      carrito = carrito.filter((item) => {
+        const actual = productos.find((p) => p.id === item.id);
+        return actual && !esAgotado(actual.disponibilidad);
+      });
+      document.getElementById("excelStatusText").innerHTML =
+        `Catálogo sincronizado desde <strong>${CONFIG_TIENDA.archivoMaestroNombre}.xlsx</strong> (${productos.length} productos).`;
+      renderProductos();
+      actualizarCarrito();
+      mostrarToast("Base del Maestro de Productos restaurada.");
+    });
+
+    // =========================================================
+    // 5. RENDERIZADO DE PRODUCTOS Y CARRITO
+    // =========================================================
     function renderProductos() {
       const grid = document.getElementById("productsGrid");
-      const filtrados = PRODUCTOS.filter((prod) => {
+      const filtrados = productos.filter((prod) => {
         const coincideCat = categoriaActiva === "Todos" || prod.categoria === categoriaActiva;
+        const q = normalizarTexto(textoBusqueda);
         const coincideTexto =
-          prod.nombre.toLowerCase().includes(textoBusqueda.toLowerCase()) ||
-          prod.categoria.toLowerCase().includes(textoBusqueda.toLowerCase());
+          !q ||
+          normalizarTexto(prod.nombre).includes(q) ||
+          normalizarTexto(prod.marca).includes(q) ||
+          normalizarTexto(prod.descripcion).includes(q) ||
+          normalizarTexto(prod.categoria).includes(q);
         return coincideCat && coincideTexto;
       });
 
@@ -1117,42 +1425,50 @@
       }
 
       grid.innerHTML = filtrados
-        .map(
-          (prod) => `
-        <article class="product-card">
-          <div class="product-img-wrap">
-            <span class="product-cat-tag">${prod.categoria}</span>
-            <img src="${prod.imagen}" alt="${prod.nombre}" />
-          </div>
-          <div class="product-body">
-            <span class="product-weight">${prod.formato}</span>
-            <h3 class="product-title">${prod.nombre}</h3>
-            <div class="product-footer">
-              <span class="product-price">${formatoCLP(prod.precio)}</span>
-              <button class="add-btn" onclick="agregarAlCarrito(${prod.id})">
-                <i class="fa-solid fa-plus"></i> Agregar
-              </button>
-            </div>
-          </div>
-        </article>
-      `
-        )
+        .map((prod) => {
+          const agotado = esAgotado(prod.disponibilidad);
+          return `
+            <article class="product-card ${agotado ? "is-agotado" : ""}">
+              <div class="product-img-wrap">
+                <span class="product-cat-tag">${prod.categoria}</span>
+                <span class="status-pill ${agotado ? "agotado" : "disponible"}">
+                  ${agotado ? "Agotado" : "Disponible"}
+                </span>
+                <img src="${prod.imagen}" alt="${prod.nombre}" />
+              </div>
+              <div class="product-body">
+                <div class="product-meta">
+                  <span>${prod.marca || "Sin marca"}</span>
+                  ${prod.formato ? `<span class="product-brand">${prod.formato}</span>` : ""}
+                </div>
+                <h3 class="product-title">${prod.nombre}</h3>
+                <p class="product-desc">${prod.descripcion || ""}</p>
+                <div class="product-footer">
+                  <span class="product-price">${formatoCLP(prod.precio)}</span>
+                  ${
+                    agotado
+                      ? `<span class="agotado-btn" aria-disabled="true"><i class="fa-solid fa-ban"></i> Agotado</span>`
+                      : `<button class="add-btn" onclick="agregarAlCarrito(${prod.id})"><i class="fa-solid fa-plus"></i> Agregar</button>`
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
         .join("");
     }
 
-    // Mostrar notificación rápida
-    function mostrarToast(mensaje) {
-      const toast = document.getElementById("toast");
-      toast.textContent = mensaje;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
-    }
-
-    // Agregar al carrito
     function agregarAlCarrito(id) {
-      const producto = PRODUCTOS.find((p) => p.id === id);
-      const existente = carrito.find((item) => item.id === id);
+      const producto = productos.find((p) => p.id === id);
+      if (!producto) return;
 
+      // Bloqueo de seguridad: nunca permitir agregar productos agotados
+      if (esAgotado(producto.disponibilidad)) {
+        mostrarToast("Este producto está agotado y no se puede agregar al carrito.");
+        return;
+      }
+
+      const existente = carrito.find((item) => item.id === id);
       if (existente) {
         existente.cantidad++;
       } else {
@@ -1195,7 +1511,7 @@
           <div style="text-align:center; padding: 30px 10px; color: var(--text-muted);">
             <i class="fa-solid fa-basket-shopping" style="font-size: 2.2rem; margin-bottom: 10px; color: #D1D5DB;"></i>
             <p>Tu carrito está vacío.</p>
-            <p style="font-size: 0.85rem;">Agrega productos del catálogo para armar tu pedido.</p>
+            <p style="font-size: 0.85rem;">Agrega productos disponibles del catálogo para armar tu pedido.</p>
           </div>
         `;
         checkoutSection.style.display = "none";
@@ -1208,7 +1524,7 @@
             <img src="${item.imagen}" alt="${item.nombre}" />
             <div class="cart-item-info">
               <h4>${item.nombre}</h4>
-              <small style="color: var(--text-muted); display:block;">${item.formato}</small>
+              <small style="color: var(--text-muted); display:block;">${[item.marca, item.formato].filter(Boolean).join(" · ")}</small>
               <span>${formatoCLP(item.precio * item.cantidad)}</span>
             </div>
             <div class="qty-controls">
@@ -1317,9 +1633,11 @@
       const total = subtotal + envio;
       const numOrden = `#PED-${Math.floor(1000 + Math.random() * 9000)}`;
 
-      // Construir mensaje de WhatsApp
       const detalleProductos = carrito
-        .map((i) => `• ${i.cantidad}x ${i.nombre} (${i.formato}) - ${formatoCLP(i.precio * i.cantidad)}`)
+        .map((i) => {
+          const extra = [i.marca, i.formato].filter(Boolean).join(" - ");
+          return `• ${i.cantidad}x ${i.nombre}${extra ? ` (${extra})` : ""} - ${formatoCLP(i.precio * i.cantidad)}`;
+        })
         .join("\n");
 
       const textoEntrega =
@@ -1340,7 +1658,6 @@
 
       const urlWA = `https://wa.me/${CONFIG_TIENDA.telefonoWhatsApp}?text=${encodeURIComponent(mensajeWA)}`;
 
-      // Configurar Modal
       document.getElementById("modalOrderNumber").textContent = numOrden;
       document.getElementById("modalWaBtn").href = urlWA;
 
