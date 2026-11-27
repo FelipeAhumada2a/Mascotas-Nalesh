@@ -200,79 +200,6 @@
       padding: 28px 20px 60px;
     }
 
-    /* EXCEL SOURCE BANNER */
-    .excel-bar {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .excel-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--text-main);
-    }
-
-    .excel-status i {
-      color: var(--success);
-      font-size: 1.2rem;
-    }
-
-    .excel-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .excel-upload-btn {
-      background-color: var(--dark);
-      color: #FFFFFF;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background-color 0.2s;
-    }
-
-    .excel-upload-btn:hover {
-      background-color: #2A2A2A;
-    }
-
-    .excel-reset-btn {
-      background-color: transparent;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .excel-reset-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary-hover);
-    }
-
     /* CATEGORIES */
     .categories-wrapper {
       margin-bottom: 28px;
@@ -950,23 +877,6 @@
 
   <!-- CONTENIDO PRINCIPAL -->
   <main>
-    <!-- BARRA REPOSITORIO EXCEL -->
-    <section class="excel-bar" aria-label="Repositorio Excel Maestro de Productos">
-      <div class="excel-status">
-        <i class="fa-solid fa-file-excel"></i>
-        <span id="excelStatusText">Catálogo sincronizado desde <strong>Maestro de Productos.xlsx</strong> (7 productos).</span>
-      </div>
-      <div class="excel-actions">
-        <label class="excel-upload-btn" for="excelFileInput">
-          <i class="fa-solid fa-upload"></i> Cargar "Maestro de Productos" (.xlsx)
-        </label>
-        <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display: none;" />
-        <button type="button" class="excel-reset-btn" id="resetExcelBtn" title="Restaurar datos del archivo adjunto">
-          <i class="fa-solid fa-rotate-left"></i> Restaurar base
-        </button>
-      </div>
-    </section>
-
     <div class="categories-wrapper">
       <div class="categories-title">Explora por categoría</div>
       <div class="categories" id="categoryButtons">
@@ -1338,64 +1248,6 @@
       setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    document.getElementById("excelFileInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const nombreSinExt = file.name.replace(/\.[^/.]+$/, "").trim();
-      if (normalizarTexto(nombreSinExt) !== normalizarTexto(CONFIG_TIENDA.archivoMaestroNombre)) {
-        mostrarToast(`Aviso: se recomienda usar el archivo "${CONFIG_TIENDA.archivoMaestroNombre}".`);
-      }
-
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        try {
-          const data = new Uint8Array(evt.target.result);
-          const workbook = XLSX.read(data, { type: "array" });
-          const primeraHoja = workbook.SheetNames[0];
-          const sheet = workbook.Sheets[primeraHoja];
-          const filas = XLSX.utils.sheet_to_json(sheet, { defval: "" });
-          const nuevosProductos = parsearFilasExcel(filas);
-
-          if (nuevosProductos.length === 0) {
-            alert("No se encontraron productos válidos en el archivo Excel.");
-            return;
-          }
-
-          productos = nuevosProductos;
-          // Elimina del carrito cualquier producto que ahora figure como Agotado
-          carrito = carrito.filter((item) => {
-            const actual = productos.find((p) => p.id === item.id);
-            return actual && !esAgotado(actual.disponibilidad);
-          });
-
-          document.getElementById("excelStatusText").innerHTML =
-            `Catálogo cargado desde <strong>${file.name}</strong> (${productos.length} productos).`;
-          renderProductos();
-          actualizarCarrito();
-          mostrarToast(`Cargados ${productos.length} productos desde "${nombreSinExt}".`);
-        } catch (err) {
-          console.error(err);
-          alert("Hubo un problema al leer el archivo Excel. Verifica que sea un formato válido (.xlsx, .xls o .csv).");
-        }
-      };
-      reader.readAsArrayBuffer(file);
-      e.target.value = "";
-    });
-
-    document.getElementById("resetExcelBtn").addEventListener("click", () => {
-      productos = [...PRODUCTOS_MAESTRO_INICIAL];
-      carrito = carrito.filter((item) => {
-        const actual = productos.find((p) => p.id === item.id);
-        return actual && !esAgotado(actual.disponibilidad);
-      });
-      document.getElementById("excelStatusText").innerHTML =
-        `Catálogo sincronizado desde <strong>${CONFIG_TIENDA.archivoMaestroNombre}.xlsx</strong> (${productos.length} productos).`;
-      renderProductos();
-      actualizarCarrito();
-      mostrarToast("Base del Maestro de Productos restaurada.");
-    });
-
     // =========================================================
     // 5. RENDERIZADO DE PRODUCTOS Y CARRITO
     // =========================================================
@@ -1705,9 +1557,6 @@
               const actual = productos.find((p) => p.id === item.id);
               return actual && !esAgotado(actual.disponibilidad);
             });
-            const nombreMostrado = decodeURIComponent(ruta.replace(/^\.\//, ""));
-            document.getElementById("excelStatusText").innerHTML =
-              `Catálogo sincronizado automáticamente desde <strong>${nombreMostrado}</strong> (${productos.length} productos).`;
             renderProductos();
             actualizarCarrito();
             return;
