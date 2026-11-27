@@ -989,4 +989,380 @@
     // Categorías válidas:
     // "Perros" | "Gatos" | "Aves" | "Roedores" | "Higiene y Limpieza" | "Accesorios"
     // =========================================================
-    const PRODUCTOS =
+    const PRODUCTOS = [
+      {
+        id: 1,
+        nombre: "Alimento Perro Adulto Raza Mediana y Grande",
+        categoria: "Perros",
+        formato: "Saco 15 kg",
+        precio: 28990,
+        imagen: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500&q=80"
+      },
+      {
+        id: 2,
+        nombre: "Alimento Cachorro Nutrición Completa",
+        categoria: "Perros",
+        formato: "Saco 8 kg",
+        precio: 19990,
+        imagen: "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=500&q=80"
+      },
+      {
+        id: 3,
+        nombre: "Alimento Gato Adulto Salmón y Pollo",
+        categoria: "Gatos",
+        formato: "Saco 7.5 kg",
+        precio: 22490,
+        imagen: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=500&q=80"
+      },
+      {
+        id: 4,
+        nombre: "Alimento Gato Esterilizado Control Peso",
+        categoria: "Gatos",
+        formato: "Bolsa 3 kg",
+        precio: 12990,
+        imagen: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&q=80"
+      },
+      {
+        id: 5,
+        nombre: "Mezcla de Semillas Premium Canarios y Periquitos",
+        categoria: "Aves",
+        formato: "Bolsa 1 kg",
+        precio: 3490,
+        imagen: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500&q=80"
+      },
+      {
+        id: 6,
+        nombre: "Alimento Extruido Balanceado Hámster y Cobaya",
+        categoria: "Roedores",
+        formato: "Bolsa 1 kg",
+        precio: 4990,
+        imagen: "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=500&q=80"
+      },
+      {
+        id: 7,
+        nombre: "Arena Sanitaria Aglomerante Control Olor",
+        categoria: "Higiene y Limpieza",
+        formato: "Saco 10 kg",
+        precio: 8990,
+        imagen: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=500&q=80"
+      },
+      {
+        id: 8,
+        nombre: "Sabanas Entrenadoras Absorbentes Perros",
+        categoria: "Higiene y Limpieza",
+        formato: "Pack 30 unidades",
+        precio: 7990,
+        imagen: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500&q=80"
+      },
+      {
+        id: 9,
+        nombre: "Plato Doble Acero Inoxidable Antideslizante",
+        categoria: "Accesorios",
+        formato: "Mediano",
+        precio: 6490,
+        imagen: "https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=500&q=80"
+      },
+      {
+        id: 10,
+        nombre: "Juguete Cuerda Mordedor Resistente",
+        categoria: "Accesorios",
+        formato: "Unidad",
+        precio: 4290,
+        imagen: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=500&q=80"
+      }
+    ];
+
+    // =========================================================
+    // 3. LÓGICA DE LA TIENDA (NO NECESITAS MODIFICAR ESTO)
+    // =========================================================
+    let carrito = [];
+    let categoriaActiva = "Todos";
+    let textoBusqueda = "";
+
+    const formatoCLP = (valor) => {
+      return "$" + valor.toLocaleString("es-CL");
+    };
+
+    // Rellenar datos bancarios en el formulario
+    const bankDetailsBox = document.getElementById("bankDetailsBox");
+    bankDetailsBox.innerHTML = `
+      <p><strong>Datos para transferencia:</strong></p>
+      <p>Banco: ${CONFIG_TIENDA.datosBancarios.banco} (${CONFIG_TIENDA.datosBancarios.tipoCuenta})</p>
+      <p>N° Cuenta: ${CONFIG_TIENDA.datosBancarios.numeroCuenta}</p>
+      <p>RUT: ${CONFIG_TIENDA.datosBancarios.rut}</p>
+      <p>Titular: ${CONFIG_TIENDA.datosBancarios.titular}</p>
+      <p>Correo: ${CONFIG_TIENDA.datosBancarios.correo}</p>
+    `;
+
+    // Renderizar productos
+    function renderProductos() {
+      const grid = document.getElementById("productsGrid");
+      const filtrados = PRODUCTOS.filter((prod) => {
+        const coincideCat = categoriaActiva === "Todos" || prod.categoria === categoriaActiva;
+        const coincideTexto =
+          prod.nombre.toLowerCase().includes(textoBusqueda.toLowerCase()) ||
+          prod.categoria.toLowerCase().includes(textoBusqueda.toLowerCase());
+        return coincideCat && coincideTexto;
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; margin-bottom: 10px;"></i>
+            <h3>No encontramos productos con esa búsqueda</h3>
+            <p>Prueba con otra palabra o selecciona otra categoría.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtrados
+        .map(
+          (prod) => `
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-cat-tag">${prod.categoria}</span>
+            <img src="${prod.imagen}" alt="${prod.nombre}" />
+          </div>
+          <div class="product-body">
+            <span class="product-weight">${prod.formato}</span>
+            <h3 class="product-title">${prod.nombre}</h3>
+            <div class="product-footer">
+              <span class="product-price">${formatoCLP(prod.precio)}</span>
+              <button class="add-btn" onclick="agregarAlCarrito(${prod.id})">
+                <i class="fa-solid fa-plus"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    // Mostrar notificación rápida
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById("toast");
+      toast.textContent = mensaje;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    // Agregar al carrito
+    function agregarAlCarrito(id) {
+      const producto = PRODUCTOS.find((p) => p.id === id);
+      const existente = carrito.find((item) => item.id === id);
+
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        carrito.push({ ...producto, cantidad: 1 });
+      }
+
+      actualizarCarrito();
+      mostrarToast(`Agregado: ${producto.nombre}`);
+    }
+
+    function cambiarCantidad(id, delta) {
+      const item = carrito.find((i) => i.id === id);
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) {
+        carrito = carrito.filter((i) => i.id !== id);
+      }
+      actualizarCarrito();
+    }
+
+    function eliminarItem(id) {
+      carrito = carrito.filter((i) => i.id !== id);
+      actualizarCarrito();
+    }
+
+    function obtenerTipoEntrega() {
+      return document.querySelector('input[name="deliveryType"]:checked').value;
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById("cartItemsList");
+      const contador = document.getElementById("cartCount");
+      const checkoutSection = document.getElementById("checkoutSection");
+
+      const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      contador.textContent = totalItems;
+
+      if (carrito.length === 0) {
+        lista.innerHTML = `
+          <div style="text-align:center; padding: 30px 10px; color: var(--text-muted);">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 2.2rem; margin-bottom: 10px; color: #D1D5DB;"></i>
+            <p>Tu carrito está vacío.</p>
+            <p style="font-size: 0.85rem;">Agrega productos del catálogo para armar tu pedido.</p>
+          </div>
+        `;
+        checkoutSection.style.display = "none";
+      } else {
+        checkoutSection.style.display = "block";
+        lista.innerHTML = carrito
+          .map(
+            (item) => `
+          <div class="cart-item">
+            <img src="${item.imagen}" alt="${item.nombre}" />
+            <div class="cart-item-info">
+              <h4>${item.nombre}</h4>
+              <small style="color: var(--text-muted); display:block;">${item.formato}</small>
+              <span>${formatoCLP(item.precio * item.cantidad)}</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="cambiarCantidad(${item.id}, -1)">-</button>
+              <strong>${item.cantidad}</strong>
+              <button class="qty-btn" onclick="cambiarCantidad(${item.id}, 1)">+</button>
+              <button class="remove-btn" onclick="eliminarItem(${item.id})" title="Eliminar">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      const subtotal = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      const tipoEntrega = obtenerTipoEntrega();
+      const envio = carrito.length > 0 && tipoEntrega === "Despacho a domicilio" ? CONFIG_TIENDA.costoEnvio : 0;
+      const total = subtotal + envio;
+
+      document.getElementById("subtotalText").textContent = formatoCLP(subtotal);
+      document.getElementById("shippingText").textContent = formatoCLP(envio);
+      document.getElementById("totalText").textContent = formatoCLP(total);
+    }
+
+    // Eventos de categorías
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        categoriaActiva = btn.dataset.category;
+        renderProductos();
+      });
+    });
+
+    // Evento de buscador
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      textoBusqueda = e.target.value;
+      renderProductos();
+    });
+
+    // Abrir y cerrar carrito
+    const overlay = document.getElementById("overlay");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const orderModal = document.getElementById("orderModal");
+
+    function abrirCarrito() {
+      overlay.classList.add("open");
+      cartDrawer.classList.add("open");
+    }
+
+    function cerrarTodo() {
+      overlay.classList.remove("open");
+      cartDrawer.classList.remove("open");
+      orderModal.classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", abrirCarrito);
+    document.getElementById("closeCartBtn").addEventListener("click", cerrarTodo);
+    overlay.addEventListener("click", cerrarTodo);
+    document.getElementById("closeModalBtn").addEventListener("click", cerrarTodo);
+
+    // Cambio entre Retiro y Despacho
+    document.querySelectorAll('input[name="deliveryType"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const esDespacho = radio.value === "Despacho a domicilio";
+        document.getElementById("optRetiro").classList.toggle("selected", !esDespacho);
+        document.getElementById("optDespacho").classList.toggle("selected", esDespacho);
+        document.getElementById("pickupInfo").style.display = esDespacho ? "none" : "block";
+        document.getElementById("addressGroup").style.display = esDespacho ? "block" : "none";
+        actualizarCarrito();
+      });
+    });
+
+    // Cambio método de pago
+    document.getElementById("paymentMethod").addEventListener("change", (e) => {
+      bankDetailsBox.classList.toggle("visible", e.target.value === "Transferencia Bancaria");
+    });
+
+    // Confirmar Pedido
+    document.getElementById("confirmOrderBtn").addEventListener("click", () => {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío. Agrega al menos un producto.");
+        return;
+      }
+
+      const nombre = document.getElementById("customerName").value.trim();
+      const telefono = document.getElementById("customerPhone").value.trim();
+      const tipoEntrega = obtenerTipoEntrega();
+      const direccion = document.getElementById("customerAddress").value.trim();
+      const metodoPago = document.getElementById("paymentMethod").value;
+
+      if (!nombre || !telefono) {
+        alert("Por favor ingresa tu nombre y teléfono.");
+        return;
+      }
+
+      if (tipoEntrega === "Despacho a domicilio" && !direccion) {
+        alert("Por favor ingresa tu dirección y comuna para el despacho.");
+        return;
+      }
+
+      const subtotal = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      const envio = tipoEntrega === "Despacho a domicilio" ? CONFIG_TIENDA.costoEnvio : 0;
+      const total = subtotal + envio;
+      const numOrden = `#PED-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      // Construir mensaje de WhatsApp
+      const detalleProductos = carrito
+        .map((i) => `• ${i.cantidad}x ${i.nombre} (${i.formato}) - ${formatoCLP(i.precio * i.cantidad)}`)
+        .join("\n");
+
+      const textoEntrega =
+        tipoEntrega === "Despacho a domicilio"
+          ? `Despacho a domicilio (${direccion})`
+          : `Retiro en tienda (${CONFIG_TIENDA.direccionLocal})`;
+
+      const mensajeWA =
+        `Hola *${CONFIG_TIENDA.nombreTienda}*, quiero confirmar mi pedido *${numOrden}*:\n\n` +
+        `*Cliente:* ${nombre}\n` +
+        `*Teléfono:* ${telefono}\n` +
+        `*Entrega:* ${textoEntrega}\n` +
+        `*Pago:* ${metodoPago}\n\n` +
+        `*Productos:*\n${detalleProductos}\n\n` +
+        `Subtotal: ${formatoCLP(subtotal)}\n` +
+        `Envío: ${formatoCLP(envio)}\n` +
+        `*TOTAL A PAGAR: ${formatoCLP(total)}*`;
+
+      const urlWA = `https://wa.me/${CONFIG_TIENDA.telefonoWhatsApp}?text=${encodeURIComponent(mensajeWA)}`;
+
+      // Configurar Modal
+      document.getElementById("modalOrderNumber").textContent = numOrden;
+      document.getElementById("modalWaBtn").href = urlWA;
+
+      const modalPayBtn = document.getElementById("modalPayBtn");
+      const modalSummaryText = document.getElementById("modalSummaryText");
+
+      if (metodoPago === "Pago Online con Tarjeta (Link de Pago)") {
+        modalPayBtn.style.display = "flex";
+        modalPayBtn.href = CONFIG_TIENDA.enlacePagoUniversal;
+        modalSummaryText.innerHTML = `Total a pagar: <strong>${formatoCLP(total)}</strong>.<br>Presiona el botón dorado para pagar con tarjeta y luego envíanos el detalle y comprobante por WhatsApp.`;
+      } else {
+        modalPayBtn.style.display = "none";
+        modalSummaryText.innerHTML = `Total a pagar: <strong>${formatoCLP(total)}</strong> (${metodoPago}).<br>Presiona el botón verde para enviarnos tu pedido por WhatsApp y coordinar la entrega.`;
+      }
+
+      cartDrawer.classList.remove("open");
+      orderModal.classList.add("open");
+    });
+
+    // Inicializar
+    renderProductos();
+    actualizarCarrito();
+  </script>
+</body>
+</html>
