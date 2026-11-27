@@ -1,1150 +1,992 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mascotas Nales'h | En Alimentos, lo mejor para tu mascota</title>
-    
-    <!-- Tailwind CSS para diseño responsivo y moderno -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- FontAwesome para iconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mascotas Nales'h | En Alimentos, lo mejor para tu mascota</title>
+  <!-- Iconos FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Tipografía Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #C88A2B;
+      --primary-hover: #B0761E;
+      --primary-light: #FDF6EC;
+      --dark: #141414;
+      --dark-secondary: #222222;
+      --bg: #F9F8F6;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #16A34A;
+      --whatsapp: #25D366;
+      --whatsapp-hover: #1EBE5D;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 14px;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            gold: '#C88A2B',       // Dorado/Mostaza principal del logo Nales'h
-                            goldHover: '#B0761E',  // Dorado oscuro para hover
-                            goldBright: '#D99B26', // Dorado luminoso
-                            goldLight: '#FDF8EE',  // Fondo crema dorado suave
-                            dark: '#141414',       // Negro profundo del logo
-                            darkSoft: '#222222',   // Negro secundario
-                            bgWarm: '#F9F8F6'      // Fondo general blanco cálido
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-    <style>
-        /* Estilos personalizados para suavizar transiciones y scrollbars */
-        body {
-            background-color: #F9F8F6;
-            color: #141414;
-            overflow-x: hidden;
-        }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
 
-        /* Ocultar barra de scroll en categorías móviles pero mantener funcionalidad */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+    /* HEADER */
+    header {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      border-bottom: 3px solid var(--primary);
+    }
 
-        /* Animación suave para el carrito lateral */
-        .drawer-transition {
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+    .header-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-        /* Animación de pulso suave en botón de WhatsApp */
-        @keyframes subtle-bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-2px); }
-        }
-        .animate-subtle {
-            animation: subtle-bounce 2s infinite;
-        }
-    </style>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background-color: #000;
+      flex-shrink: 0;
+    }
+
+    .brand-info h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .brand-info h1 span {
+      color: var(--primary);
+    }
+
+    .brand-info p {
+      font-size: 0.78rem;
+      color: #D1D5DB;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      background-color: var(--dark-secondary);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: #9CA3AF;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .cart-btn {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .cart-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .cart-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cart-badge {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* INFO BAR */
+    .info-bar {
+      background-color: var(--primary-light);
+      border-bottom: 1px solid #F3E4CC;
+      padding: 9px 20px;
+      font-size: 0.85rem;
+      color: #5C3D0E;
+    }
+
+    .info-bar-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .info-bar span i {
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* CATEGORIES */
+    .categories-wrapper {
+      margin-bottom: 28px;
+    }
+
+    .categories-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      border-color: var(--dark);
+    }
+
+    .cat-btn.active i {
+      color: var(--primary);
+    }
+
+    /* PRODUCT GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 200px;
+      background-color: #F3F4F6;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(20, 20, 20, 0.85);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-weight {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #F3F4F6;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .add-btn {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .add-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    /* CART DRAWER */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background-color: #FFFFFF;
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .drawer-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-info span {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #EF4444;
+      cursor: pointer;
+      margin-left: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* CHECKOUT FORM */
+    .form-section {
+      margin-bottom: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-section h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .radio-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .radio-card.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .radio-card input {
+      display: none;
+    }
+
+    .radio-card strong {
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .radio-card small {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .delivery-note {
+      background: #F3F4F6;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .bank-box {
+      background-color: var(--primary-light);
+      border: 1px solid #E6C794;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .bank-box.visible {
+      display: block;
+    }
+
+    .bank-box p {
+      margin-bottom: 3px;
+    }
+
+    /* DRAWER FOOTER */
+    .drawer-footer {
+      padding: 18px 20px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin: 10px 0 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .confirm-btn {
+      width: 100%;
+      background-color: var(--dark);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .confirm-btn:hover {
+      background-color: #2B2B2B;
+    }
+
+    /* ORDER MODAL */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      background: #FFFFFF;
+      width: 92%;
+      max-width: 460px;
+      border-radius: 18px;
+      padding: 26px;
+      z-index: 300;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      display: none;
+      text-align: center;
+    }
+
+    .modal.open {
+      display: block;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      background: #DCFCE7;
+      color: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 14px;
+    }
+
+    .order-code {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pay-link-btn {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .wa-btn {
+      background-color: var(--whatsapp);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .wa-btn:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .close-modal-btn {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: var(--dark);
+      color: #9CA3AF;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--primary);
+    }
+
+    footer strong {
+      color: #FFFFFF;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      border: 1px solid var(--primary);
+      z-index: 400;
+      opacity: 0;
+      transition: all 0.3s;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
-<body class="antialiased flex flex-col min-h-screen">
+<body>
 
-    <!-- =====================================================================
-         1. ENCABEZADO (HEADER) OSCURO CON IDENTIDAD MASCOTAS NALES'H
-    ====================================================================== -->
-    <header class="sticky top-0 z-30 bg-brand-dark text-white border-b border-neutral-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-18 sm:h-20 py-2.5 gap-4">
-                
-                <!-- Logo Circular y Nombre de la Tienda -->
-                <a href="#" onclick="resetearFiltros()" class="flex items-center gap-3 shrink-0 group">
-                    <!-- Contenedor circular del logo: muestra logo.png si existe en la carpeta, o el badge dorado fallback -->
-                    <div class="relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-brand-gold p-0.5 flex items-center justify-center shadow-md shadow-black/40 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
-                        <div class="w-full h-full rounded-full bg-brand-dark flex items-center justify-center relative overflow-hidden">
-                            <!-- Ícono/Badge dorado fallback (visible siempre detrás o si no está logo.png) -->
-                            <div class="flex flex-col items-center justify-center text-brand-gold">
-                                <i class="fa-solid fa-dog text-lg sm:text-xl"></i>
-                            </div>
-                            <!-- Tu imagen logo.png (se superpone automáticamente cuando la guardes en la misma carpeta) -->
-                            <img 
-                                src="logo.png" 
-                                alt="Logo Mascotas Nales'h" 
-                                onerror="this.style.display='none'"
-                                class="absolute inset-0 w-full h-full object-cover rounded-full bg-brand-dark"
-                            >
-                        </div>
-                    </div>
-
-                    <div>
-                        <span id="header-store-name" class="font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
-                            Mascotas Nales'h
-                        </span>
-                        <span id="header-store-slogan" class="text-[11px] sm:text-xs font-medium text-brand-goldBright block mt-1">
-                            En Alimentos, lo mejor para tu mascota
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Barra de Búsqueda (Desktop) -->
-                <div class="hidden md:flex flex-1 max-w-md mx-4">
-                    <div class="relative w-full">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
-                        <input 
-                            type="text" 
-                            id="search-input-desktop"
-                            oninput="sincronizarBusqueda(this.value)"
-                            placeholder="Buscar alimento, marca, snacks..." 
-                            class="w-full pl-10 pr-4 py-2.5 bg-brand-darkSoft border border-neutral-700 focus:border-brand-gold text-white placeholder-neutral-400 rounded-2xl text-sm outline-none transition-all"
-                        >
-                    </div>
-                </div>
-
-                <!-- Botón Carrito -->
-                <button 
-                    onclick="abrirCarrito()" 
-                    class="relative flex items-center gap-2.5 bg-brand-gold hover:bg-brand-goldHover text-white px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl font-bold text-sm transition-all shadow-md shadow-black/30 active:scale-95 cursor-pointer"
-                    aria-label="Abrir carrito de compras"
-                >
-                    <i class="fa-solid fa-cart-shopping text-brand-dark"></i>
-                    <span class="hidden sm:inline">Mi Carrito</span>
-                    <span id="cart-badge" class="bg-brand-dark text-brand-goldBright text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">
-                        0
-                    </span>
-                </button>
-            </div>
-
-            <!-- Barra de Búsqueda (Móvil) -->
-            <div class="pb-3 md:hidden">
-                <div class="relative w-full">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
-                    <input 
-                        type="text" 
-                        id="search-input-mobile"
-                        oninput="sincronizarBusqueda(this.value)"
-                        placeholder="Buscar alimento, snacks, arena..." 
-                        class="w-full pl-10 pr-4 py-2 bg-brand-darkSoft border border-neutral-700 focus:border-brand-gold text-white placeholder-neutral-400 rounded-xl text-sm outline-none transition-all"
-                    >
-                </div>
-            </div>
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Logo Mascotas Nales'h" class="brand-logo" onerror="this.src='https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=200&q=80'" />
+        <div class="brand-info">
+          <h1>Mascotas <span>Nales'h</span></h1>
+          <p>En Alimentos, lo mejor para tu mascota</p>
         </div>
-    </header>
+      </a>
 
-    <!-- =====================================================================
-         2. BANNER SUPERIOR COMPACTO (HERO) CON IDENTIDAD DORADA Y NEGRA
-    ====================================================================== -->
-    <section class="bg-gradient-to-r from-brand-dark via-neutral-900 to-neutral-800 text-white border-b-4 border-brand-gold">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
-                <div class="text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 bg-brand-gold/20 border border-brand-gold/40 text-brand-goldBright text-xs font-bold px-3 py-1 rounded-full mb-2.5">
-                        <i class="fa-solid fa-paw"></i> <span id="hero-slogan-badge">En Alimentos, lo mejor para tu mascota</span>
-                    </span>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                        Nutrición de calidad directo para tu regaloneo
-                    </h1>
-                    <p class="text-neutral-300 text-sm sm:text-base mt-1.5 max-w-xl">
-                        Haz tu pedido online en segundos. Retira gratis en nuestro local de <strong class="text-white">Pudahuel</strong> o pídelo con despacho a domicilio.
-                    </p>
-                </div>
-                
-                <!-- Badges informativos -->
-                <div class="flex flex-wrap justify-center gap-3 shrink-0">
-                    <div class="bg-white/5 backdrop-blur-sm border border-neutral-700 rounded-2xl px-4 py-3 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-dark flex items-center justify-center shrink-0 shadow-sm">
-                            <i class="fa-solid fa-store text-base"></i>
-                        </div>
-                        <div class="text-left">
-                            <p class="text-xs text-neutral-300 font-medium">Retiro en Local</p>
-                            <p class="text-sm font-extrabold text-white">¡Gratis $0!</p>
-                        </div>
-                    </div>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Buscar alimento, marca o accesorio..." />
+      </div>
 
-                    <div class="bg-white/5 backdrop-blur-sm border border-neutral-700 rounded-2xl px-4 py-3 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-white text-brand-dark flex items-center justify-center shrink-0 shadow-sm">
-                            <i class="fa-solid fa-truck-fast text-base"></i>
-                        </div>
-                        <div class="text-left">
-                            <p class="text-xs text-neutral-300 font-medium">Despacho Local</p>
-                            <p id="hero-shipping-cost" class="text-sm font-extrabold text-brand-goldBright">Solo $3.000</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      <button class="cart-btn" id="openCartBtn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Carrito</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
 
-    <!-- =====================================================================
-         3. CONTENIDO PRINCIPAL: FILTROS Y CATÁLOGO DE PRODUCTOS
-    ====================================================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
-        <!-- Barra de Filtros por Categoría -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
-                <button onclick="filtrarCategoria('Todos')" data-cat="Todos" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-brand-dark text-brand-goldBright border border-brand-dark shadow-sm cursor-pointer">
-                    <i class="fa-solid fa-border-all mr-1.5"></i> Todos
-                </button>
-                <button onclick="filtrarCategoria('Perros')" data-cat="Perros" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-neutral-700 hover:bg-brand-goldLight border border-neutral-200 cursor-pointer">
-                    <i class="fa-solid fa-dog mr-1.5 text-brand-gold"></i> Perros
-                </button>
-                <button onclick="filtrarCategoria('Gatos')" data-cat="Gatos" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-neutral-700 hover:bg-brand-goldLight border border-neutral-200 cursor-pointer">
-                    <i class="fa-solid fa-cat mr-1.5 text-brand-gold"></i> Gatos
-                </button>
-                <button onclick="filtrarCategoria('Snacks y Accesorios')" data-cat="Snacks y Accesorios" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-neutral-700 hover:bg-brand-goldLight border border-neutral-200 cursor-pointer">
-                    <i class="fa-solid fa-bone mr-1.5 text-brand-gold"></i> Snacks y Accesorios
-                </button>
-            </div>
+  <!-- BARRA DE INFORMACIÓN -->
+  <div class="info-bar">
+    <div class="info-bar-content">
+      <span><i class="fa-solid fa-location-dot"></i> Retiro en tienda: <strong>Avenida La Estrella 765, Pudahuel</strong></span>
+      <span><i class="fa-solid fa-truck-fast"></i> Despacho a domicilio disponible</span>
+      <span><i class="fa-brands fa-whatsapp"></i> Pedidos: <strong>+56 9 6425 0249</strong></span>
+    </div>
+  </div>
 
-            <p id="products-count" class="text-sm text-neutral-500 font-medium">
-                Mostrando 8 productos
-            </p>
-        </div>
-
-        <!-- Grilla de Productos -->
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Los productos se inyectan dinámicamente vía JavaScript -->
-        </div>
-
-        <!-- Estado vacío si la búsqueda no arroja resultados -->
-        <div id="empty-search-state" class="hidden text-center py-16 bg-white rounded-3xl border border-neutral-200 shadow-sm">
-            <div class="w-16 h-16 bg-brand-goldLight text-brand-gold rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </div>
-            <h3 class="text-lg font-bold text-brand-dark">No encontramos productos</h3>
-            <p class="text-neutral-500 text-sm mt-1">Intenta con otro término o revisa todas nuestras categorías.</p>
-            <button onclick="resetearFiltros()" class="mt-4 px-5 py-2.5 bg-brand-gold hover:bg-brand-goldHover text-white text-sm font-bold rounded-xl transition-colors cursor-pointer">
-                Ver todos los productos
-            </button>
-        </div>
-    </main>
-
-    <!-- =====================================================================
-         4. FOOTER INFORMATIVO CON DATOS DE PUDAHUEL Y WHATSAPP
-    ====================================================================== -->
-    <footer class="bg-brand-dark text-neutral-300 border-t-4 border-brand-gold mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
-                
-                <!-- Marca y Eslogan -->
-                <div>
-                    <div class="flex items-center justify-center md:justify-start gap-2.5 font-extrabold text-white text-lg">
-                        <span class="w-8 h-8 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center">
-                            <i class="fa-solid fa-paw text-sm"></i>
-                        </span>
-                        <span id="footer-store-name">Mascotas Nales'h</span>
-                    </div>
-                    <p id="footer-slogan" class="text-xs text-brand-goldBright font-medium mt-1.5">
-                        En Alimentos, lo mejor para tu mascota
-                    </p>
-                </div>
-
-                <!-- Ubicación y Contacto -->
-                <div class="space-y-2 text-sm">
-                    <p class="flex items-center justify-center md:justify-start gap-2">
-                        <i class="fa-solid fa-location-dot text-brand-gold"></i>
-                        <span id="footer-address" class="text-white font-medium">Avenida La Estrella 765, Pudahuel</span>
-                    </p>
-                    <p class="flex items-center justify-center md:justify-start gap-2">
-                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-                        <a id="footer-phone-link" href="https://wa.me/56964250249" target="_blank" rel="noopener noreferrer" class="hover:text-brand-goldBright transition-colors font-medium">
-                            <span id="footer-phone">+56 9 6425 0249</span>
-                        </a>
-                    </p>
-                </div>
-
-                <!-- Horario Referencial -->
-                <div class="text-xs text-neutral-400 md:text-right space-y-1">
-                    <p class="text-white font-semibold text-sm"><i class="fa-regular fa-clock text-brand-gold mr-1.5"></i> Horario de Atención</p>
-                    <p>Lunes a Sábado: 10:00 a 20:00 hrs</p>
-                    <p class="pt-2 text-neutral-500">© 2026 Mascotas Nales'h. Todos los derechos reservados.</p>
-                </div>
-
-            </div>
-        </div>
-    </footer>
-
-    <!-- =====================================================================
-         5. PANEL LATERAL DEL CARRITO DE COMPRAS (DRAWER)
-    ====================================================================== -->
-    <!-- Fondo oscuro (Backdrop) -->
-    <div id="cart-backdrop" onclick="cerrarCarrito()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden transition-opacity opacity-0"></div>
-
-    <!-- Drawer deslizante -->
-    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full drawer-transition flex flex-col">
-        
-        <!-- Cabecera del Carrito -->
-        <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-brand-dark text-white">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-brand-gold text-brand-dark flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-basket-shopping"></i>
-                </div>
-                <div>
-                    <h2 class="font-bold text-lg leading-tight">Tu Pedido</h2>
-                    <p id="drawer-item-count" class="text-xs text-brand-goldBright">0 productos seleccionados</p>
-                </div>
-            </div>
-            <button onclick="cerrarCarrito()" class="w-9 h-9 rounded-xl bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white hover:bg-neutral-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Cerrar carrito">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-        </div>
-
-        <!-- Cuerpo Scrolleable del Carrito -->
-        <div class="flex-1 overflow-y-auto p-6 space-y-6">
-            
-            <!-- Estado Carrito Vacío -->
-            <div id="empty-cart-msg" class="text-center py-12">
-                <div class="w-20 h-20 bg-brand-goldLight text-brand-gold rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
-                    <i class="fa-solid fa-cart-plus"></i>
-                </div>
-                <h3 class="font-bold text-brand-dark text-base">Tu carrito está vacío</h3>
-                <p class="text-neutral-500 text-sm mt-1 max-w-xs mx-auto">Agrega alimentos o accesorios del catálogo de Mascotas Nales'h para armar tu pedido.</p>
-                <button onclick="cerrarCarrito()" class="mt-5 px-5 py-2.5 bg-brand-dark text-brand-goldBright text-sm font-bold rounded-xl hover:bg-neutral-800 transition-colors cursor-pointer">
-                    Explorar catálogo
-                </button>
-            </div>
-
-            <!-- Lista de Productos en el Carrito -->
-            <div id="cart-items-container" class="space-y-3 hidden">
-                <!-- Ítems renderizados vía JS -->
-            </div>
-
-            <!-- Formulario de Checkout (Visible solo si hay productos) -->
-            <div id="checkout-form-section" class="space-y-5 pt-4 border-t border-neutral-200 hidden">
-                
-                <!-- A. MODALIDAD DE ENTREGA -->
-                <div>
-                    <label class="block text-sm font-bold text-brand-dark mb-2.5">
-                        1. ¿Cómo quieres recibir tu pedido? <span class="text-red-500">*</span>
-                    </label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <!-- Opción Retiro -->
-                        <label class="cursor-pointer">
-                            <input type="radio" name="delivery_method" value="retiro" checked onchange="cambiarModalidadEntrega('retiro')" class="peer sr-only">
-                            <div class="p-3 rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-gold peer-checked:bg-brand-goldLight transition-all h-full">
-                                <div class="flex items-center justify-between mb-1">
-                                    <i class="fa-solid fa-store text-brand-gold"></i>
-                                    <span class="text-xs font-extrabold text-brand-dark bg-white px-2 py-0.5 rounded-full border border-neutral-200">$0</span>
-                                </div>
-                                <p class="font-bold text-sm text-brand-dark">Retiro en tienda</p>
-                                <p class="text-[11px] text-neutral-500 mt-0.5">Local Pudahuel</p>
-                            </div>
-                        </label>
-
-                        <!-- Opción Despacho -->
-                        <label class="cursor-pointer">
-                            <input type="radio" name="delivery_method" value="despacho" onchange="cambiarModalidadEntrega('despacho')" class="peer sr-only">
-                            <div class="p-3 rounded-2xl border-2 border-neutral-200 peer-checked:border-brand-dark peer-checked:bg-neutral-100 transition-all h-full">
-                                <div class="flex items-center justify-between mb-1">
-                                    <i class="fa-solid fa-truck-fast text-brand-dark"></i>
-                                    <span id="label-shipping-price" class="text-xs font-extrabold text-brand-gold bg-brand-dark px-2 py-0.5 rounded-full">+$3.000</span>
-                                </div>
-                                <p class="font-bold text-sm text-brand-dark">Despacho</p>
-                                <p class="text-[11px] text-neutral-500 mt-0.5">A domicilio</p>
-                            </div>
-                        </label>
-                    </div>
-
-                    <!-- Caja info dirección retiro -->
-                    <div id="pickup-info-box" class="mt-2.5 p-3 bg-brand-goldLight border border-brand-gold/30 rounded-xl text-xs text-neutral-800 flex items-start gap-2">
-                        <i class="fa-solid fa-location-dot text-brand-gold mt-0.5"></i>
-                        <div>
-                            <span class="font-bold">Dirección de retiro:</span>
-                            <span id="drawer-pickup-address">Avenida La Estrella 765, Pudahuel</span>
-                        </div>
-                    </div>
-
-                    <!-- Campo dirección despacho (Oculto por defecto) -->
-                    <div id="delivery-address-box" class="mt-3 hidden">
-                        <label for="customer-address" class="block text-xs font-bold text-neutral-700 mb-1">
-                            Dirección completa y Comuna <span class="text-red-500">*</span>
-                        </label>
-                        <input 
-                            type="text" 
-                            id="customer-address" 
-                            placeholder="Ej: Pasaje Los Aromos 420, Pudahuel" 
-                            class="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-300 focus:border-brand-gold focus:bg-white rounded-xl text-sm outline-none transition-all"
-                        >
-                    </div>
-                </div>
-
-                <!-- B. DATOS DEL CLIENTE -->
-                <div class="space-y-3">
-                    <label class="block text-sm font-bold text-brand-dark">
-                        2. Tus datos de contacto <span class="text-red-500">*</span>
-                    </label>
-                    <div>
-                        <input 
-                            type="text" 
-                            id="customer-name" 
-                            placeholder="Tu Nombre y Apellido" 
-                            class="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-300 focus:border-brand-gold focus:bg-white rounded-xl text-sm outline-none transition-all"
-                        >
-                    </div>
-                    <div>
-                        <input 
-                            type="tel" 
-                            id="customer-phone" 
-                            placeholder="Teléfono / WhatsApp (Ej: +56 9 8765 4321)" 
-                            class="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-300 focus:border-brand-gold focus:bg-white rounded-xl text-sm outline-none transition-all"
-                        >
-                    </div>
-                </div>
-
-                <!-- C. MÉTODO DE PAGO -->
-                <div>
-                    <label class="block text-sm font-bold text-brand-dark mb-2">
-                        3. Elige cómo quieres pagar <span class="text-red-500">*</span>
-                    </label>
-                    <div class="space-y-2">
-                        <!-- Opción 1: Link de Pago Online -->
-                        <label class="flex items-center gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-brand-goldLight/50 cursor-pointer transition-colors">
-                            <input type="radio" name="payment_method" value="Pago Online con Tarjeta (Link de Pago)" checked onchange="cambiarMetodoPago(this.value)" class="w-4 h-4 accent-[#C88A2B]">
-                            <div class="flex-1">
-                                <span class="text-sm font-bold text-brand-dark block">Pago Online con Tarjeta</span>
-                                <span class="text-xs text-neutral-500">Débito, Crédito o Prepago (Link seguro)</span>
-                            </div>
-                            <i class="fa-regular fa-credit-card text-brand-gold text-lg"></i>
-                        </label>
-
-                        <!-- Opción 2: Transferencia Bancaria -->
-                        <label class="flex items-center gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-brand-goldLight/50 cursor-pointer transition-colors">
-                            <input type="radio" name="payment_method" value="Transferencia Bancaria" onchange="cambiarMetodoPago(this.value)" class="w-4 h-4 accent-[#C88A2B]">
-                            <div class="flex-1">
-                                <span class="text-sm font-bold text-brand-dark block">Transferencia Bancaria</span>
-                                <span class="text-xs text-neutral-500">Ver datos de cuenta para transferir</span>
-                            </div>
-                            <i class="fa-solid fa-building-columns text-brand-dark text-lg"></i>
-                        </label>
-
-                        <!-- Recuadro Datos Bancarios (Visible solo si elige Transferencia) -->
-                        <div id="bank-details-box" class="hidden p-3.5 bg-neutral-100 border border-neutral-300 rounded-xl text-xs space-y-1.5">
-                            <div class="flex items-center justify-between border-b border-neutral-200 pb-1.5 mb-1.5">
-                                <span class="font-bold text-brand-dark uppercase tracking-wider">Datos para Transferir</span>
-                                <button type="button" onclick="copiarDatosBancarios()" class="text-brand-gold hover:text-brand-goldHover font-bold flex items-center gap-1 cursor-pointer">
-                                    <i class="fa-regular fa-copy"></i> <span id="copy-bank-text">Copiar datos</span>
-                                </button>
-                            </div>
-                            <p id="bank-info-content" class="text-neutral-700 leading-relaxed font-medium">
-                                <!-- Se llena desde CONFIG_TIENDA -->
-                            </p>
-                        </div>
-
-                        <!-- Opción 3: Efectivo o Tarjeta al recibir -->
-                        <label class="flex items-center gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-brand-goldLight/50 cursor-pointer transition-colors">
-                            <input type="radio" name="payment_method" value="Efectivo o Tarjeta al recibir / retirar" onchange="cambiarMetodoPago(this.value)" class="w-4 h-4 accent-[#C88A2B]">
-                            <div class="flex-1">
-                                <span class="text-sm font-bold text-brand-dark block">Efectivo o Tarjeta al recibir / retirar</span>
-                                <span class="text-xs text-neutral-500">Pagas al momento de la entrega o en tienda</span>
-                            </div>
-                            <i class="fa-solid fa-money-bill-wave text-neutral-600 text-lg"></i>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Mensaje de Error de Validación -->
-                <div id="checkout-error-msg" class="hidden p-3 bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl flex items-center gap-2">
-                    <i class="fa-solid fa-circle-exclamation text-red-500 text-sm"></i>
-                    <span id="checkout-error-text">Por favor completa los campos obligatorios.</span>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Pie del Carrito: Totales y Botón Confirmar -->
-        <div id="cart-footer" class="p-6 bg-neutral-50 border-t border-neutral-200 hidden">
-            <div class="space-y-1.5 mb-4 text-sm">
-                <div class="flex justify-between text-neutral-600">
-                    <span>Subtotal productos</span>
-                    <span id="summary-subtotal" class="font-semibold">$0</span>
-                </div>
-                <div class="flex justify-between text-neutral-600">
-                    <span>Costo de envío</span>
-                    <span id="summary-shipping" class="font-semibold text-brand-gold">Gratis ($0)</span>
-                </div>
-                <div class="flex justify-between text-base font-extrabold text-brand-dark pt-2 border-t border-neutral-200">
-                    <span>Total a Pagar</span>
-                    <span id="summary-total" class="text-xl text-brand-gold">$0</span>
-                </div>
-            </div>
-
-            <button 
-                onclick="confirmarPedido()" 
-                class="w-full py-3.5 px-6 bg-brand-dark hover:bg-neutral-800 text-brand-goldBright font-extrabold rounded-2xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
-            >
-                <span>Confirmar Pedido</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-    </aside>
-
-    <!-- =====================================================================
-         6. MODAL DE CONFIRMACIÓN DE PEDIDO Y PAGO
-    ====================================================================== -->
-    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-neutral-200 relative max-h-[90vh] overflow-y-auto">
-            
-            <!-- Icono Check Dorado -->
-            <div class="w-16 h-16 rounded-full bg-brand-dark text-brand-goldBright flex items-center justify-center mx-auto mb-4 text-3xl shadow-md border-2 border-brand-gold">
-                <i class="fa-solid fa-check"></i>
-            </div>
-
-            <div class="text-center">
-                <span id="modal-order-number" class="inline-block bg-brand-goldLight text-brand-gold border border-brand-gold/30 font-extrabold text-xs px-3 py-1 rounded-full tracking-wider mb-2">
-                    ORDEN #NAL-0000
-                </span>
-                <h3 class="text-2xl font-extrabold text-brand-dark">¡Pedido Confirmado!</h3>
-                <p class="text-sm text-neutral-500 mt-1">
-                    Hola <strong id="modal-customer-name" class="text-brand-dark">Cliente</strong>, sigue estos pasos para finalizar tu compra en <strong>Mascotas Nales'h</strong>:
-                </p>
-            </div>
-
-            <!-- Resumen Rápido del Total -->
-            <div class="my-5 p-4 bg-brand-bgWarm rounded-2xl border border-neutral-200 text-center">
-                <p class="text-xs font-semibold text-neutral-500 uppercase">Monto Total a Pagar</p>
-                <p id="modal-total-amount" class="text-3xl font-extrabold text-brand-dark mt-0.5">$0</p>
-                <p id="modal-payment-method-label" class="text-xs font-bold text-brand-gold mt-1">Método seleccionado</p>
-            </div>
-
-            <!-- SECCIÓN ESPECIAL SI ELIGIÓ PAGO ONLINE CON TARJETA -->
-            <div id="modal-online-payment-box" class="mb-5 p-4 bg-brand-goldLight border border-brand-gold/40 rounded-2xl hidden">
-                <p class="text-xs font-extrabold text-brand-dark mb-1.5 flex items-center gap-1.5">
-                    <i class="fa-solid fa-credit-card text-brand-gold"></i> Paso 1: Realiza tu pago con tarjeta
-                </p>
-                <p class="text-xs text-neutral-700 mb-3 leading-relaxed">
-                    Haz clic abajo para abrir el enlace de pago seguro e ingresa el monto exacto de <strong id="modal-exact-amount-hint" class="text-brand-dark">$0</strong>.
-                </p>
-                <a 
-                    id="modal-payment-link-btn" 
-                    href="#" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    class="w-full py-3 px-4 bg-brand-gold hover:bg-brand-goldHover text-white font-bold text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition-all"
-                >
-                    <span>Ir a Pagar con Tarjeta</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </a>
-            </div>
-
-            <!-- BOTÓN OBLIGATORIO WHATSAPP -->
-            <div class="space-y-3">
-                <p class="text-xs text-center text-neutral-500 font-medium">
-                    Envíanos el detalle por WhatsApp para coordinar la entrega (y adjunta tu comprobante si pagaste online o por transferencia):
-                </p>
-                <a 
-                    id="modal-whatsapp-btn" 
-                    href="#" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    class="w-full py-3.5 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm rounded-2xl shadow-lg shadow-emerald-200 flex items-center justify-center gap-2.5 transition-all animate-subtle"
-                >
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>Enviar pedido por WhatsApp</span>
-                </a>
-
-                <button 
-                    onclick="finalizarYNuevaCompra()" 
-                    class="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
-                >
-                    Cerrar y vaciar carrito para nueva compra
-                </button>
-            </div>
-        </div>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <div class="categories-wrapper">
+      <div class="categories-title">Explora por categoría</div>
+      <div class="categories" id="categoryButtons">
+        <button class="cat-btn active" data-category="Todos">
+          <i class="fa-solid fa-paw"></i> Todos
+        </button>
+        <button class="cat-btn" data-category="Perros">
+          <i class="fa-solid fa-dog"></i> Perros
+        </button>
+        <button class="cat-btn" data-category="Gatos">
+          <i class="fa-solid fa-cat"></i> Gatos
+        </button>
+        <button class="cat-btn" data-category="Aves">
+          <i class="fa-solid fa-dove"></i> Aves
+        </button>
+        <button class="cat-btn" data-category="Roedores">
+          <i class="fa-solid fa-otter"></i> Roedores
+        </button>
+        <button class="cat-btn" data-category="Higiene y Limpieza">
+          <i class="fa-solid fa-soap"></i> Higiene y Limpieza
+        </button>
+        <button class="cat-btn" data-category="Accesorios">
+          <i class="fa-solid fa-bone"></i> Accesorios
+        </button>
+      </div>
     </div>
 
-    <!-- =====================================================================
-         7. TOAST DE NOTIFICACIÓN RÁPIDA AL AGREGAR PRODUCTO
-    ====================================================================== -->
-    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-brand-dark text-white border border-brand-gold/40 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
-        <i class="fa-solid fa-circle-check text-brand-goldBright"></i>
-        <span id="toast-message">Producto agregado al carrito</span>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p><strong>Mascotas Nales'h</strong> — En Alimentos, lo mejor para tu mascota</p>
+    <p style="margin-top: 6px;">Avenida La Estrella 765, Pudahuel | WhatsApp: +56 9 6425 0249</p>
+  </footer>
+
+  <!-- OVERLAY Y CARRITO LATERAL -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2><i class="fa-solid fa-bag-shopping" style="color: var(--primary);"></i> Tu Pedido</h2>
+      <button class="close-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
-    <!-- =====================================================================
-         JAVASCRIPT: CONFIGURACIÓN EDITABLE Y LÓGICA DE MASCOTAS NALES'H
-    ====================================================================== -->
-    <script>
-        /**
-         * ===================================================================
-         * SECCIÓN 1: CONFIGURACIÓN DE TU TIENDA (EDITA ESTOS DATOS AQUÍ)
-         * ===================================================================
-         */
-        const CONFIG_TIENDA = {
-            nombreTienda: "Mascotas Nales'h",
-            eslogan: "En Alimentos, lo mejor para tu mascota",
-            // Número de WhatsApp con código de país (569 para Chile) sin signos '+' ni espacios
-            telefonoWhatsApp: "56964250249",
-            telefonoVisible: "+56 9 6425 0249",
-            direccionLocal: "Avenida La Estrella 765, Pudahuel",
-            costoEnvio: 3000, // Costo fijo despacho a domicilio en CLP
-            
-            // ¡IMPORTANTE! Reemplaza esta URL por tu enlace de cobro abierto de MercadoPago, Flow, Webpay.cl o SumUp
-            enlacePagoUniversal: "https://link.mercadopago.cl/tu-enlace-aqui",
-            
-            // Datos bancarios que se mostrarán si el cliente elige Transferencia
-            datosBancarios: {
-                banco: "Banco Estado",
-                tipoCuenta: "Cuenta RUT",
-                numeroCuenta: "12345678",
-                rut: "12.345.678-9",
-                titular: "Mascotas Nales'h",
-                correo: "contacto@mascotasnalesh.cl"
-            }
-        };
+    <div class="drawer-body">
+      <div class="cart-items-list" id="cartItemsList"></div>
 
-        /**
-         * ===================================================================
-         * SECCIÓN 2: CATÁLOGO DE PRODUCTOS (AGREGA O EDITA TUS PRODUCTOS AQUÍ)
-         * Categorías válidas: "Perros", "Gatos", "Snacks y Accesorios"
-         * ===================================================================
-         */
-        const PRODUCTOS = [
-            {
-                id: 1,
-                nombre: "Alimento Perro Adulto Raza Mediana/Grande",
-                categoria: "Perros",
-                formato: "15 kg",
-                precio: 32990,
-                descripcion: "Nutrición completa con proteínas seleccionadas de pollo y arroz para energía diaria y pelaje brillante.",
-                imagen: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 2,
-                nombre: "Alimento Cachorro Crecimiento Saludable",
-                categoria: "Perros",
-                formato: "10 kg",
-                precio: 27500,
-                descripcion: "Fórmula rica en DHA y calcio para el desarrollo óptimo de huesos, dientes y defensas.",
-                imagen: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 3,
-                nombre: "Alimento Perro Raza Pequeña Mordida Mini",
-                categoria: "Perros",
-                formato: "7.5 kg",
-                precio: 22990,
-                descripcion: "Croquetas adaptadas a mandíbulas pequeñas con alta digestibilidad y sabor irresistible.",
-                imagen: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 4,
-                nombre: "Alimento Gato Adulto Esterilizado Salmón",
-                categoria: "Gatos",
-                formato: "7.5 kg",
-                precio: 28990,
-                descripcion: "Control de peso y cuidado del tracto urinario con delicioso sabor a salmón.",
-                imagen: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 5,
-                nombre: "Alimento Gatito Kitten Primeros Meses",
-                categoria: "Gatos",
-                formato: "3 kg",
-                precio: 14500,
-                descripcion: "Croquetas pequeñas fáciles de masticar con vitaminas esenciales para gatitos en crecimiento.",
-                imagen: "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 6,
-                nombre: "Arena Sanitaria Aglutinante Lavanda",
-                categoria: "Gatos",
-                formato: "10 kg",
-                precio: 10990,
-                descripcion: "Máxima absorción, control superior de olores y 99% libre de polvo para tu hogar.",
-                imagen: "https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 7,
-                nombre: "Snacks Dentales Higiene Oral Perros",
-                categoria: "Snacks y Accesorios",
-                formato: "Pack 7 unid.",
-                precio: 4990,
-                descripcion: "Ayuda a reducir el sarro y refresca el aliento de tu perro de forma natural.",
-                imagen: "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 8,
-                nombre: "Churu Puré Cremoso Atún y Pollo Gatos",
-                categoria: "Snacks y Accesorios",
-                formato: "4 tubos x 14g",
-                precio: 3500,
-                descripcion: "Snack húmedo irresistible, ideal para premiar o hidratar a tu gato.",
-                imagen: "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?auto=format&fit=crop&w=600&q=80"
-            }
-        ];
+      <div id="checkoutSection">
+        <!-- MODALIDAD DE ENTREGA -->
+        <div class="form-section">
+          <h3>1. Modalidad de entrega</h3>
+          <div class="radio-group">
+            <label class="radio-card selected" id="optRetiro">
+              <input type="radio" name="deliveryType" value="Retiro en tienda" checked />
+              <strong><i class="fa-solid fa-store"></i> Retiro en tienda</strong>
+              <small>Gratis ($0)</small>
+            </label>
+            <label class="radio-card" id="optDespacho">
+              <input type="radio" name="deliveryType" value="Despacho a domicilio" />
+              <strong><i class="fa-solid fa-truck"></i> Despacho</strong>
+              <small>+$3.000</small>
+            </label>
+          </div>
 
-        /**
-         * ===================================================================
-         * SECCIÓN 3: ESTADO DE LA APLICACIÓN Y FUNCIONES AUXILIARES
-         * ===================================================================
-         */
-        let carrito = [];
-        let categoriaActual = 'Todos';
-        let terminoBusqueda = '';
-        let modalidadEntrega = 'retiro'; // 'retiro' | 'despacho'
-        let metodoPagoActual = 'Pago Online con Tarjeta (Link de Pago)';
+          <div class="delivery-note" id="pickupInfo">
+            <i class="fa-solid fa-location-dot" style="color: var(--primary);"></i>
+            Retira tu pedido en: <strong>Avenida La Estrella 765, Pudahuel</strong>.
+          </div>
 
-        // Formateador de Pesos Chilenos (CLP) sin decimales y con punto de miles
-        function formatearCLP(valor) {
-            return '$' + Math.round(valor).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-        }
+          <div class="input-group" id="addressGroup" style="display: none;">
+            <label for="customerAddress">Dirección y Comuna de despacho *</label>
+            <input type="text" id="customerAddress" placeholder="Ej: Av. San Pablo 8420, Depto 302, Pudahuel" />
+          </div>
+        </div>
 
-        // Imagen de respaldo elegante en SVG con los colores de Mascotas Nales'h si alguna foto falla
-        const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect fill='%23141414' width='400' height='300'/%3E%3Ctext fill='%23C88A2B' font-family='sans-serif' font-size='20' font-weight='bold' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3EMascotas Nales%27h%3C/text%3E%3C/svg%3E";
+        <!-- DATOS DEL CLIENTE -->
+        <div class="form-section">
+          <h3>2. Tus datos</h3>
+          <div class="input-group">
+            <label for="customerName">Nombre completo *</label>
+            <input type="text" id="customerName" placeholder="Ej: Camila Rojas" />
+          </div>
+          <div class="input-group">
+            <label for="customerPhone">Teléfono / WhatsApp *</label>
+            <input type="tel" id="customerPhone" placeholder="Ej: +56 9 1234 5678" />
+          </div>
+        </div>
 
-        /**
-         * ===================================================================
-         * INICIALIZACIÓN AL CARGAR LA PÁGINA
-         * ===================================================================
-         */
-        window.addEventListener('DOMContentLoaded', () => {
-            cargarConfiguracionEnUI();
-            renderizarCatalogo();
-            actualizarUIcarrito();
-        });
+        <!-- MÉTODO DE PAGO -->
+        <div class="form-section">
+          <h3>3. Método de pago</h3>
+          <div class="input-group">
+            <select id="paymentMethod">
+              <option value="Pago Online con Tarjeta (Link de Pago)">Pago Online con Tarjeta (Link de Pago)</option>
+              <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+              <option value="Efectivo o Tarjeta al recibir / retirar">Efectivo o Tarjeta al recibir / retirar</option>
+            </select>
+          </div>
 
-        function cargarConfiguracionEnUI() {
-            document.title = `${CONFIG_TIENDA.nombreTienda} | ${CONFIG_TIENDA.eslogan}`;
-            document.getElementById('header-store-name').textContent = CONFIG_TIENDA.nombreTienda;
-            document.getElementById('header-store-slogan').textContent = CONFIG_TIENDA.eslogan;
-            document.getElementById('hero-slogan-badge').textContent = CONFIG_TIENDA.eslogan;
-            document.getElementById('footer-store-name').textContent = CONFIG_TIENDA.nombreTienda;
-            document.getElementById('footer-slogan').textContent = CONFIG_TIENDA.eslogan;
-            document.getElementById('footer-address').textContent = CONFIG_TIENDA.direccionLocal;
-            document.getElementById('footer-phone').textContent = CONFIG_TIENDA.telefonoVisible;
-            document.getElementById('footer-phone-link').href = `https://wa.me/${CONFIG_TIENDA.telefonoWhatsApp}`;
-            document.getElementById('drawer-pickup-address').textContent = CONFIG_TIENDA.direccionLocal;
-            
-            const costoEnvioFormateado = formatearCLP(CONFIG_TIENDA.costoEnvio);
-            document.getElementById('hero-shipping-cost').textContent = `Solo ${costoEnvioFormateado}`;
-            document.getElementById('label-shipping-price').textContent = `+${costoEnvioFormateado}`;
+          <div class="bank-box" id="bankDetailsBox"></div>
+        </div>
+      </div>
+    </div>
 
-            // Cargar datos bancarios
-            const db = CONFIG_TIENDA.datosBancarios;
-            document.getElementById('bank-info-content').innerHTML = `
-                <strong>Banco:</strong> ${db.banco}<br>
-                <strong>Tipo:</strong> ${db.tipoCuenta} | <strong>N°:</strong> ${db.numeroCuenta}<br>
-                <strong>RUT:</strong> ${db.rut}<br>
-                <strong>Titular:</strong> ${db.titular}<br>
-                <strong>Correo:</strong> ${db.correo}
-            `;
-        }
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotalText">$0</span>
+      </div>
+      <div class="summary-row">
+        <span>Costo de envío</span>
+        <span id="shippingText">$0</span>
+      </div>
+      <div class="summary-total">
+        <span>Total a pagar</span>
+        <span id="totalText">$0</span>
+      </div>
+      <button class="confirm-btn" id="confirmOrderBtn">
+        <i class="fa-solid fa-check-circle"></i> Confirmar Pedido
+      </button>
+    </div>
+  </aside>
 
-        /**
-         * ===================================================================
-         * CATÁLOGO, FILTROS Y BÚSQUEDA
-         * ===================================================================
-         */
-        function filtrarCategoria(categoria) {
-            categoriaActual = categoria;
-            
-            // Actualizar estilos visuales de botones
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                if (btn.dataset.cat === categoria) {
-                    btn.className = "cat-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-brand-dark text-brand-goldBright border border-brand-dark shadow-sm cursor-pointer";
-                } else {
-                    btn.className = "cat-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-neutral-700 hover:bg-brand-goldLight border border-neutral-200 cursor-pointer";
-                }
-            });
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div class="modal" id="orderModal">
+    <div class="modal-icon"><i class="fa-solid fa-check"></i></div>
+    <span class="order-code" id="modalOrderNumber">#PED-0000</span>
+    <h2 style="font-size: 1.3rem; margin-bottom: 8px;">¡Pedido generado con éxito!</h2>
+    <p id="modalSummaryText" style="font-size: 0.9rem; color: var(--text-muted);"></p>
 
-            renderizarCatalogo();
-        }
+    <div class="modal-actions">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="pay-link-btn" id="modalPayBtn" style="display: none;">
+        <i class="fa-solid fa-credit-card"></i> Ir a Pagar con Tarjeta
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="wa-btn" id="modalWaBtn">
+        <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
+      </a>
+      <button class="close-modal-btn" id="closeModalBtn">Seguir comprando</button>
+    </div>
+  </div>
 
-        function sincronizarBusqueda(valor) {
-            terminoBusqueda = valor.toLowerCase().trim();
-            document.getElementById('search-input-desktop').value = valor;
-            document.getElementById('search-input-mobile').value = valor;
-            renderizarCatalogo();
-        }
+  <!-- NOTIFICACIÓN RÁPIDA -->
+  <div class="toast" id="toast">Producto agregado al carrito</div>
 
-        function resetearFiltros() {
-            sincronizarBusqueda('');
-            filtrarCategoria('Todos');
-        }
+  <script>
+    // =========================================================
+    // 1. CONFIGURACIÓN DE TU TIENDA (EDITA AQUÍ TUS DATOS REALES)
+    // =========================================================
+    const CONFIG_TIENDA = {
+      nombreTienda: "Mascotas Nales'h",
+      telefonoWhatsApp: "56964250249",
+      direccionLocal: "Avenida La Estrella 765, Pudahuel",
+      costoEnvio: 3000,
+      // Pega aquí tu link de pago abierto (Mercado Pago, Flow, Webpay, SumUp, etc.)
+      enlacePagoUniversal: "https://link.mercadopago.cl/tu-enlace-aqui",
+      datosBancarios: {
+        banco: "Banco Estado",
+        tipoCuenta: "Cuenta RUT",
+        numeroCuenta: "12345678",
+        rut: "12.345.678-9",
+        titular: "Mascotas Nales'h",
+        correo: "contacto@mascotasnalesh.cl"
+      }
+    };
 
-        function renderizarCatalogo() {
-            const grid = document.getElementById('products-grid');
-            const emptyState = document.getElementById('empty-search-state');
-            const countLabel = document.getElementById('products-count');
-
-            // Filtrar productos por categoría y texto
-            const filtrados = PRODUCTOS.filter(prod => {
-                const coincideCat = categoriaActual === 'Todos' || prod.categoria === categoriaActual;
-                const coincideTexto = prod.nombre.toLowerCase().includes(terminoBusqueda) || 
-                                      prod.descripcion.toLowerCase().includes(terminoBusqueda) ||
-                                      prod.formato.toLowerCase().includes(terminoBusqueda);
-                return coincideCat && coincideTexto;
-            });
-
-            countLabel.textContent = `Mostrando ${filtrados.length} ${filtrados.length === 1 ? 'producto' : 'productos'}`;
-
-            if (filtrados.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtrados.map(prod => `
-                <article class="bg-white rounded-3xl border border-neutral-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <!-- Contenedor Imagen -->
-                        <div class="relative h-48 bg-neutral-100 overflow-hidden">
-                            <img 
-                                src="${prod.imagen}" 
-                                alt="${prod.nombre}" 
-                                onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            >
-                            <!-- Etiqueta Categoría -->
-                            <span class="absolute top-3 left-3 bg-brand-dark/90 backdrop-blur-xs text-brand-goldBright text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
-                                ${prod.categoria}
-                            </span>
-                            <!-- Etiqueta Formato/Peso -->
-                            <span class="absolute bottom-3 right-3 bg-brand-gold text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shadow-xs">
-                                ${prod.formato}
-                            </span>
-                        </div>
-
-                        <!-- Detalles del Producto -->
-                        <div class="p-5">
-                            <h3 class="font-bold text-brand-dark text-base leading-snug line-clamp-2">
-                                ${prod.nombre}
-                            </h3>
-                            <p class="text-xs text-neutral-500 mt-2 line-clamp-2 leading-relaxed">
-                                ${prod.descripcion}
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Precio y Botón Agregar -->
-                    <div class="px-5 pb-5 pt-3 flex items-center justify-between gap-3 border-t border-neutral-100">
-                        <div>
-                            <span class="text-[11px] text-neutral-400 font-medium block">Precio</span>
-                            <span class="text-xl font-extrabold text-brand-dark">${formatearCLP(prod.precio)}</span>
-                        </div>
-                        <button 
-                            onclick="agregarAlCarrito(${prod.id})" 
-                            class="px-4 py-2.5 bg-brand-gold hover:bg-brand-goldHover text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
-                        >
-                            <i class="fa-solid fa-plus"></i>
-                            <span>Agregar</span>
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        /**
-         * ===================================================================
-         * LÓGICA DEL CARRITO DE COMPRAS
-         * ===================================================================
-         */
-        function agregarAlCarrito(idProducto) {
-            const producto = PRODUCTOS.find(p => p.id === idProducto);
-            if (!producto) return;
-
-            const itemExistente = carrito.find(item => item.id === idProducto);
-            if (itemExistente) {
-                itemExistente.cantidad += 1;
-            } else {
-                carrito.push({ ...producto, cantidad: 1 });
-            }
-
-            actualizarUIcarrito();
-            mostrarToast(`Agregado: ${producto.nombre}`);
-        }
-
-        function cambiarCantidad(idProducto, delta) {
-            const index = carrito.findIndex(item => item.id === idProducto);
-            if (index === -1) return;
-
-            carrito[index].cantidad += delta;
-            if (carrito[index].cantidad <= 0) {
-                carrito.splice(index, 1);
-            }
-
-            actualizarUIcarrito();
-        }
-
-        function eliminarDelCarrito(idProducto) {
-            carrito = carrito.filter(item => item.id !== idProducto);
-            actualizarUIcarrito();
-        }
-
-        function calcularTotales() {
-            const subtotal = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
-            const envio = (carrito.length > 0 && modalidadEntrega === 'despacho') ? CONFIG_TIENDA.costoEnvio : 0;
-            const total = subtotal + envio;
-            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-
-            return { subtotal, envio, total, totalItems };
-        }
-
-        function actualizarUIcarrito() {
-            const { subtotal, envio, total, totalItems } = calcularTotales();
-
-            // Actualizar contadores
-            document.getElementById('cart-badge').textContent = totalItems;
-            document.getElementById('drawer-item-count').textContent = `${totalItems} ${totalItems === 1 ? 'producto seleccionado' : 'productos seleccionados'}`;
-
-            const emptyMsg = document.getElementById('empty-cart-msg');
-            const itemsContainer = document.getElementById('cart-items-container');
-            const checkoutSection = document.getElementById('checkout-form-section');
-            const cartFooter = document.getElementById('cart-footer');
-
-            if (carrito.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                itemsContainer.classList.add('hidden');
-                checkoutSection.classList.add('hidden');
-                cartFooter.classList.add('hidden');
-                return;
-            }
-
-            emptyMsg.classList.add('hidden');
-            itemsContainer.classList.remove('hidden');
-            checkoutSection.classList.remove('hidden');
-            cartFooter.classList.remove('hidden');
-
-            // Renderizar ítems del carrito
-            itemsContainer.innerHTML = carrito.map(item => `
-                <div class="flex items-center gap-3 p-3 bg-brand-bgWarm rounded-2xl border border-neutral-200/80">
-                    <img 
-                        src="${item.imagen}" 
-                        alt="${item.nombre}" 
-                        onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
-                        class="w-16 h-16 rounded-xl object-cover shrink-0 bg-white"
-                    >
-                    <div class="flex-1 min-w-0">
-                        <h4 class="font-bold text-xs sm:text-sm text-brand-dark truncate">${item.nombre}</h4>
-                        <span class="text-[11px] text-neutral-500 block">${item.formato} • ${formatearCLP(item.precio)} c/u</span>
-                        
-                        <div class="flex items-center justify-between mt-2">
-                            <!-- Controles +/- -->
-                            <div class="inline-flex items-center bg-white border border-neutral-200 rounded-lg">
-                                <button onclick="cambiarCantidad(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-neutral-600 hover:bg-neutral-100 rounded-l-lg cursor-pointer">
-                                    <i class="fa-solid fa-minus text-[10px]"></i>
-                                </button>
-                                <span class="px-2.5 text-xs font-bold text-brand-dark">${item.cantidad}</span>
-                                <button onclick="cambiarCantidad(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-neutral-600 hover:bg-neutral-100 rounded-r-lg cursor-pointer">
-                                    <i class="fa-solid fa-plus text-[10px]"></i>
-                                </button>
-                            </div>
-
-                            <span class="font-extrabold text-sm text-brand-dark">
-                                ${formatearCLP(item.precio * item.cantidad)}
-                            </span>
-                        </div>
-                    </div>
-                    <button onclick="eliminarDelCarrito(${item.id})" class="text-neutral-400 hover:text-red-500 p-1.5 transition-colors cursor-pointer" title="Eliminar producto">
-                        <i class="fa-regular fa-trash-can"></i>
-                    </button>
-                </div>
-            `).join('');
-
-            // Actualizar resumen de montos
-            document.getElementById('summary-subtotal').textContent = formatearCLP(subtotal);
-            document.getElementById('summary-shipping').innerHTML = envio === 0 
-                ? '<span class="text-brand-gold font-bold">Gratis ($0)</span>' 
-                : `<span class="text-brand-dark">${formatearCLP(envio)}</span>`;
-            document.getElementById('summary-total').textContent = formatearCLP(total);
-        }
-
-        /**
-         * ===================================================================
-         * INTERACCIONES DEL DRAWER Y FORMULARIO CHECKOUT
-         * ===================================================================
-         */
-        function abrirCarrito() {
-            const backdrop = document.getElementById('cart-backdrop');
-            const drawer = document.getElementById('cart-drawer');
-            backdrop.classList.remove('hidden');
-            setTimeout(() => {
-                backdrop.classList.remove('opacity-0');
-                drawer.classList.remove('translate-x-full');
-            }, 10);
-        }
-
-        function cerrarCarrito() {
-            const backdrop = document.getElementById('cart-backdrop');
-            const drawer = document.getElementById('cart-drawer');
-            backdrop.classList.add('opacity-0');
-            drawer.classList.add('translate-x-full');
-            setTimeout(() => {
-                backdrop.classList.add('hidden');
-            }, 300);
-        }
-
-        function cambiarModalidadEntrega(modalidad) {
-            modalidadEntrega = modalidad;
-            const pickupBox = document.getElementById('pickup-info-box');
-            const deliveryBox = document.getElementById('delivery-address-box');
-
-            if (modalidad === 'retiro') {
-                pickupBox.classList.remove('hidden');
-                deliveryBox.classList.add('hidden');
-            } else {
-                pickupBox.classList.add('hidden');
-                deliveryBox.classList.remove('hidden');
-            }
-            actualizarUIcarrito();
-        }
-
-        function cambiarMetodoPago(metodo) {
-            metodoPagoActual = metodo;
-            const bankBox = document.getElementById('bank-details-box');
-            if (metodo === 'Transferencia Bancaria') {
-                bankBox.classList.remove('hidden');
-            } else {
-                bankBox.classList.add('hidden');
-            }
-        }
-
-        function copiarDatosBancarios() {
-            const db = CONFIG_TIENDA.datosBancarios;
-            const textoACopiar = `${db.titular}\nRUT: ${db.rut}\n${db.banco}\n${db.tipoCuenta}: ${db.numeroCuenta}\nCorreo: ${db.correo}`;
-            
-            // Uso de textarea temporal compatible con iFrames
-            const tempInput = document.createElement('textarea');
-            tempInput.value = textoACopiar;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            const copyTextSpan = document.getElementById('copy-bank-text');
-            copyTextSpan.textContent = "¡Copiado!";
-            setTimeout(() => {
-                copyTextSpan.textContent = "Copiar datos";
-            }, 2000);
-        }
-
-        /**
-         * ===================================================================
-         * VALIDACIÓN, CONFIRMACIÓN Y GENERACIÓN DE WHATSAPP + LINK DE PAGO
-         * ===================================================================
-         */
-        function confirmarPedido() {
-            const nombre = document.getElementById('customer-name').value.trim();
-            const telefono = document.getElementById('customer-phone').value.trim();
-            const direccion = document.getElementById('customer-address').value.trim();
-            const errorBox = document.getElementById('checkout-error-msg');
-            const errorText = document.getElementById('checkout-error-text');
-
-            // Validaciones
-            if (carrito.length === 0) return;
-
-            if (!nombre) {
-                errorText.textContent = "Por favor ingresa tu nombre y apellido.";
-                errorBox.classList.remove('hidden');
-                document.getElementById('customer-name').focus();
-                return;
-            }
-
-            if (!telefono) {
-                errorText.textContent = "Por favor ingresa tu teléfono de contacto.";
-                errorBox.classList.remove('hidden');
-                document.getElementById('customer-phone').focus();
-                return;
-            }
-
-            if (modalidadEntrega === 'despacho' && !direccion) {
-                errorText.textContent = "Por favor ingresa tu dirección y comuna para el despacho.";
-                errorBox.classList.remove('hidden');
-                document.getElementById('customer-address').focus();
-                return;
-            }
-
-            errorBox.classList.add('hidden');
-
-            // Generar número de orden aleatorio con prefijo NAL (Nales'h)
-            const numeroOrden = `NAL-${Math.floor(1000 + Math.random() * 9000)}`;
-            const { subtotal, envio, total } = calcularTotales();
-            const totalFormateado = formatearCLP(total);
-
-            // Construir mensaje estructurado para WhatsApp
-            let mensajeWA = `Hola *${CONFIG_TIENDA.nombreTienda}*! Quiero confirmar el siguiente pedido:\n\n`;
-            mensajeWA += `🧾 *Orden:* #${numeroOrden}\n`;
-            mensajeWA += `👤 *Cliente:* ${nombre}\n`;
-            mensajeWA += `📱 *Teléfono:* ${telefono}\n\n`;
-            mensajeWA += `🛒 *Detalle de productos:*\n`;
-            
-            carrito.forEach(item => {
-                mensajeWA += `• ${item.cantidad}x ${item.nombre} (${item.formato}) - ${formatearCLP(item.precio * item.cantidad)}\n`;
-            });
-
-            mensajeWA += `\n🚚 *Entrega:* ${modalidadEntrega === 'retiro' ? 'Retiro en tienda (' + CONFIG_TIENDA.direccionLocal + ' - $0)' : 'Despacho a domicilio (' + formatearCLP(envio) + ')'}\n`;
-            if (modalidadEntrega === 'despacho') {
-                mensajeWA += `📍 *Dirección de envío:* ${direccion}\n`;
-            }
-            
-            mensajeWA += `💳 *Método de pago:* ${metodoPagoActual}\n`;
-            mensajeWA += `💰 *TOTAL A PAGAR: ${totalFormateado}*`;
-
-            const urlWhatsApp = `https://wa.me/${CONFIG_TIENDA.telefonoWhatsApp}?text=${encodeURIComponent(mensajeWA)}`;
-
-            // Poblar Modal de Confirmación
-            document.getElementById('modal-order-number').textContent = `ORDEN #${numeroOrden}`;
-            document.getElementById('modal-customer-name').textContent = nombre;
-            document.getElementById('modal-total-amount').textContent = totalFormateado;
-            document.getElementById('modal-payment-method-label').textContent = metodoPagoActual;
-            document.getElementById('modal-whatsapp-btn').href = urlWhatsApp;
-
-            // Mostrar u ocultar botón de Link de Pago Online
-            const onlinePayBox = document.getElementById('modal-online-payment-box');
-            if (metodoPagoActual.includes('Pago Online')) {
-                onlinePayBox.classList.remove('hidden');
-                document.getElementById('modal-exact-amount-hint').textContent = totalFormateado;
-                document.getElementById('modal-payment-link-btn').href = CONFIG_TIENDA.enlacePagoUniversal;
-            } else {
-                onlinePayBox.classList.add('hidden');
-            }
-
-            // Cerrar drawer y abrir modal
-            cerrarCarrito();
-            document.getElementById('confirmation-modal').classList.remove('hidden');
-        }
-
-        function finalizarYNuevaCompra() {
-            carrito = [];
-            actualizarUIcarrito();
-            document.getElementById('confirmation-modal').classList.add('hidden');
-            mostrarToast("¡Gracias por preferir Mascotas Nales'h!");
-        }
-
-        function mostrarToast(mensaje) {
-            const toast = document.getElementById('toast-notification');
-            document.getElementById('toast-message').textContent = mensaje;
-            
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            clearTimeout(window.toastTimeout);
-            window.toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2500);
-        }
-    </script>
-</body>
-</html>
+    // =========================================================
+    // 2. CATÁLOGO DE PRODUCTOS (EDITA O AGREGA TUS PRODUCTOS AQUÍ)
+    // Categorías válidas:
+    // "Perros" | "Gatos" | "Aves" | "Roedores" | "Higiene y Limpieza" | "Accesorios"
+    // =========================================================
+    const PRODUCTOS =
